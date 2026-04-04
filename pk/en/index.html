@@ -6,7 +6,7 @@
     <title>Legend Services | Professional Web Development</title>
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -39,6 +39,24 @@
             line-height: 1.6;
         }
 
+        /* --- ARABIC DUA BAR --- */
+        .dua-bar {
+            background: rgba(15, 23, 42, 1);
+            color: var(--primary-color);
+            text-align: center;
+            padding: 12px 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            direction: rtl;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 10px;
@@ -61,7 +79,7 @@
             backdrop-filter: blur(10px);
             position: fixed;
             width: 100%;
-            top: 0;
+            top: 60px; /* Adjusted to sit below Dua Bar */
             z-index: 1000;
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
@@ -86,6 +104,7 @@
             text-align: center;
             background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
             padding: 0 20px;
+            padding-top: 80px; /* Added padding for fixed header */
         }
 
         .hero h1 {
@@ -220,25 +239,21 @@
             color: #64748b;
         }
 
-        /* Floating Animation */
-        .floating {
-            animation: floating 3s ease-in-out infinite;
-        }
-
-        @keyframes floating {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-
         /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 40px; }
             .services { padding: 60px 5%; }
+            .dua-bar { font-size: 1.4rem; }
+            nav { top: 50px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Arabic Dua Bar -->
+    <div class="dua-bar">
+        نَصْرٌ مِّنَ اللَّهِ وَفَتْحٌ قَرِيبٌ
+    </div>
 
     <!-- Navbar -->
     <nav>
@@ -262,65 +277,22 @@
         <h2 class="section-title" data-aos="fade-down">Our <span>Premium</span> Services</h2>
         
         <div class="services-grid">
-            <!-- Service 1 -->
             <div class="service-card" data-aos="fade-up">
                 <i class="fas fa-shopping-cart"></i>
                 <h3>E-Commerce Stores</h3>
                 <p>Fully functional online stores with secure payment gateways and product management.</p>
             </div>
 
-            <!-- Service 2 -->
             <div class="service-card" data-aos="fade-up" data-aos-delay="100">
                 <i class="fas fa-briefcase"></i>
                 <h3>Business Websites</h3>
                 <p>Professional corporate websites to establish your brand authority globally.</p>
             </div>
 
-            <!-- Service 3 -->
             <div class="service-card" data-aos="fade-up" data-aos-delay="200">
                 <i class="fas fa-user-tie"></i>
                 <h3>Personal Portfolios</h3>
                 <p>Creative and modern portfolios for freelancers, artists, and professionals.</p>
-            </div>
-
-            <!-- Service 4 -->
-            <div class="service-card" data-aos="fade-up">
-                <i class="fas fa-newspaper"></i>
-                <h3>Blog & News Portals</h3>
-                <p>High-traffic blogs and news websites with optimized SEO and fast loading.</p>
-            </div>
-
-            <!-- Service 5 -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <i class="fas fa-rocket"></i>
-                <h3>Landing Pages</h3>
-                <p>High-converting landing pages for your marketing campaigns and lead generation.</p>
-            </div>
-
-            <!-- Service 6 -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                <i class="fas fa-code"></i>
-                <h3>Custom Web Apps</h3>
-                <p>Tailor-made web applications developed with the latest technologies like React & Node.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section (Why Us) -->
-    <section class="services" style="background: #0f172a;">
-        <h2 class="section-title" data-aos="fade-down">Why Choose <span>Us?</span></h2>
-        <div class="services-grid">
-            <div class="service-card" style="text-align: center;">
-                <i class="fas fa-bolt" style="color: #ffcc00;"></i>
-                <h3>Ultra Fast Speed</h3>
-            </div>
-            <div class="service-card" style="text-align: center;">
-                <i class="fas fa-mobile-alt" style="color: #00ff88;"></i>
-                <h3>Fully Responsive</h3>
-            </div>
-            <div class="service-card" style="text-align: center;">
-                <i class="fas fa-search" style="color: #ff007a;"></i>
-                <h3>SEO Optimized</h3>
             </div>
         </div>
     </section>
@@ -328,8 +300,6 @@
     <!-- Contact Section -->
     <section class="contact" id="contact">
         <h2 class="section-title" data-aos="fade-down">Let's Work <span>Together</span></h2>
-        <p>Ready to start your project? Contact us today!</p>
-        
         <div class="contact-info">
             <div class="contact-box" data-aos="zoom-in">
                 <i class="fab fa-whatsapp"></i>
@@ -353,13 +323,11 @@
     <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Initialize AOS Animations
         AOS.init({
             duration: 1000,
             once: true,
         });
 
-        // Smooth Scroll for Navigation
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
